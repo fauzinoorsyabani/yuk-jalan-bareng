@@ -45,11 +45,29 @@ body {
     linear-gradient(#79b9ea 0%, #c5d8b6 62%, #e6c8d0 100%);
 }
 
+/* Foreground Bottom Wildflowers Wind-Sway Layer (GPU-composited 60fps breeze) */
+.meadow-breeze-layer {
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  bottom: -6px;
+  height: 36vh;
+  min-height: 210px;
+  z-index: 1;
+  pointer-events: none;
+  background: url("/spring-meadow-bg.jpg") center bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 48%, rgba(0, 0, 0, 0) 100%);
+  transform-origin: bottom center;
+  animation: meadowWindSway 4.8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
 /* Looping Spring Flowers Video */
 .spring-video {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -348,6 +366,18 @@ body {
     sway 4.4s ease-in-out infinite alternate;
 }
 
+@keyframes meadowWindSway {
+  0% {
+    transform: translate3d(-10px, 2px, 0) skewX(-1.6deg) scale(1.02);
+  }
+  50% {
+    transform: translate3d(4px, 0px, 0) skewX(0.6deg) scale(1.025);
+  }
+  100% {
+    transform: translate3d(12px, 1px, 0) skewX(1.8deg) scale(1.02);
+  }
+}
+
 @keyframes gentleBreeze {
   from {
     transform: translate3d(-3px, 0, 0) rotate(-0.35deg);
@@ -405,7 +435,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .spring-title,
-  .garden-flower {
+  .garden-flower,
+  .meadow-breeze-layer {
     animation: none;
   }
 }

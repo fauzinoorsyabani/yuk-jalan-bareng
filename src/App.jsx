@@ -239,10 +239,13 @@ export default function App() {
         </defs>
       </svg>
 
-      {/* Spring Dispatch Sky & Meadow Gradient */}
+      {/* Spring Dispatch Photorealistic Meadow Backdrop */}
       <div className="spring-bg-gradient" aria-hidden="true" />
 
-      {/* Spring Dispatch Swaying Flowers Video (overlays the crisp meadow backdrop when ready) */}
+      {/* Subtle Wind-Swaying Foreground Wildflowers Layer (always moves gently in the breeze) */}
+      <div className="meadow-breeze-layer" aria-hidden="true" />
+
+      {/* Spring Dispatch Swaying Flowers Video (overlays backdrop when ready) */}
       <video
         className={`spring-video ${videoLoaded ? "loaded" : ""}`}
         autoPlay
