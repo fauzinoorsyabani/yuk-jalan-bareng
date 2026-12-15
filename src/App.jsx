@@ -67,6 +67,7 @@ const DESTINATIONS = [
 ];
 
 export default function App() {
+  const [videoLoaded, setVideoLoaded] = useState(false);
   // step: "question" -> "destination" -> "final"
   const [step, setStep] = useState("question");
   const [selectedDest, setSelectedDest] = useState(null);
@@ -241,17 +242,24 @@ export default function App() {
       {/* Spring Dispatch Sky & Meadow Gradient */}
       <div className="spring-bg-gradient" aria-hidden="true" />
 
-      {/* Spring Dispatch Swaying Flowers Video */}
+      {/* Spring Dispatch Swaying Flowers Video (overlays the crisp meadow backdrop when ready) */}
       <video
-        className="spring-video"
-        src="https://pub-dc2abe5caae44240a6d1913566a75e0f.r2.dev/sections/spring/spring.webm"
+        className={`spring-video ${videoLoaded ? "loaded" : ""}`}
         autoPlay
         muted
         loop
         playsInline
         preload="auto"
+        poster="/spring-meadow-bg.jpg"
         aria-hidden="true"
-      />
+        onLoadedData={() => setVideoLoaded(true)}
+        onCanPlay={() => setVideoLoaded(true)}
+      >
+        <source
+          src="https://pub-dc2abe5caae44240a6d1913566a75e0f.r2.dev/sections/spring/spring.webm"
+          type="video/webm"
+        />
+      </video>
 
       {/* Subtle Film Grain */}
       <div className="spring-grain" aria-hidden="true" />
