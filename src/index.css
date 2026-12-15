@@ -35,15 +35,14 @@ body {
   background-color: #bdd6e8;
 }
 
-/* Spring Dispatch Sky & Meadow Gradient */
+/* Spring Dispatch Sky & Meadow Backdrop (sharp fallback when video buffers or on Safari) */
 .spring-bg-gradient {
   position: absolute;
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(80% 60% at 50% 20%, #b4d2f0b3 0%, #0000 70%),
-    radial-gradient(60% 50% at 50% 110%, #a0c8a080 0%, #0000 60%),
-    linear-gradient(#a8c8e0 0%, #c5d8b6 60%, #e6c8d0 100%);
+    url("/spring-meadow.svg") center center / cover no-repeat,
+    linear-gradient(#79b9ea 0%, #c5d8b6 62%, #e6c8d0 100%);
 }
 
 /* Looping Spring Flowers Video */

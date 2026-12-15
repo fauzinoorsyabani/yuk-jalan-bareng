@@ -249,7 +249,8 @@ export default function App() {
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
+        poster="/spring-meadow.svg"
         aria-hidden="true"
         onLoadedData={() => setVideoLoaded(true)}
         onCanPlay={() => setVideoLoaded(true)}
