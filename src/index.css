@@ -282,13 +282,18 @@ body {
   justify-content: center;
   gap: 16px;
   width: 100%;
-  max-width: 820px;
+  max-width: 880px;
 }
 
 .dest-btn {
-  width: 248px;
+  width: 268px;
   height: 70px;
   padding: 0 18px;
+}
+
+.dest-btn .btn-main {
+  font-size: 0.86rem;
+  letter-spacing: 0.1em;
 }
 
 .dest-featured {
