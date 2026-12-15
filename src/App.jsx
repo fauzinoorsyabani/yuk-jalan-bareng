@@ -67,7 +67,6 @@ const DESTINATIONS = [
 ];
 
 export default function App() {
-  const [videoLoaded, setVideoLoaded] = useState(false);
   // step: "question" -> "destination" -> "final"
   const [step, setStep] = useState("question");
   const [selectedDest, setSelectedDest] = useState(null);
@@ -244,22 +243,15 @@ export default function App() {
 
       {/* Spring Dispatch Swaying Flowers Video */}
       <video
-        className={`spring-video ${videoLoaded ? "loaded" : ""}`}
+        className="spring-video"
+        src="https://pub-dc2abe5caae44240a6d1913566a75e0f.r2.dev/sections/spring/spring.webm"
         autoPlay
         muted
         loop
         playsInline
         preload="auto"
-        poster="/spring-meadow.svg"
         aria-hidden="true"
-        onLoadedData={() => setVideoLoaded(true)}
-        onCanPlay={() => setVideoLoaded(true)}
-      >
-        <source
-          src="https://pub-dc2abe5caae44240a6d1913566a75e0f.r2.dev/sections/spring/spring.webm"
-          type="video/webm"
-        />
-      </video>
+      />
 
       {/* Subtle Film Grain */}
       <div className="spring-grain" aria-hidden="true" />
